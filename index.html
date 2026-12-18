@@ -4,613 +4,398 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>FRANCO LAB — Digital Solutions</title>
-<meta name="description" content="Soluciones digitales para negocios. Google Maps, diseño web y WhatsApp. Córdoba, Argentina.">
-
+<title>FRANCO LAB | Soluciones Digitales</title>
 <style>
-:root {
-  --cyan: #00e5ff;
-  --blue: #387bff;
-  --muted: #99a9be;
-  --dark: #04070e;
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--cyan:#00e5ff;--muted:#99a9be}
+body{
+background:#04070e;
+color:#f2f6ff;
+font-family:'Segoe UI',Arial,sans-serif;
+background-image:linear-gradient(#ffffff04 1px,transparent 1px),linear-gradient(90deg,#ffffff04 1px,transparent 1px);
+background-size:60px 60px;
 }
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
+header{
+padding:24px 6%;
+display:flex;
+justify-content:space-between;
+align-items:center;
+gap:15px;
+border-bottom:1px solid #ffffff18;
 }
-html {
-  scroll-behavior: smooth;
+.logo{font-size:21px;font-weight:700;letter-spacing:4px}
+span.accent{color:var(--cyan)}
+.status{font-size:10px;letter-spacing:2px;color:var(--muted)}
+.hero{
+min-height:85vh;
+padding:35px 20px 60px;
+text-align:center;
+display:flex;
+flex-direction:column;
+align-items:center;
+justify-content:center;
+background:radial-gradient(ellipse at 50% 25%,#103b5955,transparent 70%);
 }
-
-<style>
-.orbit-system {
-  width: min(600px, 100%);
-  height: 220px;
+.space{
+position:relative;
+width:min(100%,1100px);
+height:230px;
+overflow:hidden;
+border-radius:15px;
+background-image:radial-gradient(circle,#a8dcff77 1px,transparent 1px),radial-gradient(circle,#ffffff44 1px,transparent 1px);
+background-size:97px 83px,143px 109px;
 }
-.earth {
-  position: absolute;
-  left: 0;
-  top: 0;
-  cursor: grab;
-  touch-action: none;
-  user-select: none;
-  z-index: 5;
+.earth{
+position:absolute;
+top:0;
+left:0;
+width:115px;
+height:115px;
+border-radius:50%;
+background-color:#164d79;
+background-image:url('https://threejs.org/examples/textures/planets/earth_atmos_2048.jpg');
+background-size:230px 115px;
+box-shadow:0 0 8px #72cfff,0 0 35px #007bff66,0 0 70px #007bff22;
+animation:rotateEarth 30s linear infinite;
+cursor:grab;
+touch-action:none;
+user-select:none;
+will-change:transform;
 }
-.earth:active {
-  cursor: grabbing;
+.earth:active{cursor:grabbing}
+.earth:after{
+content:"";
+position:absolute;
+inset:0;
+border-radius:50%;
+pointer-events:none;
+background:radial-gradient(circle at 30% 28%,transparent 15%,#0002 40%,#000e 95%);
+box-shadow:inset 2px 2px 8px #75d9ff77;
 }
-.orbit {
-  pointer-events: none;
+@keyframes rotateEarth{
+from{background-position:0 0}
+to{background-position:-230px 0}
 }
-</style>
-
-<script>
-(() => {
-  const earth = document.querySelector('.earth');
-  const space = document.querySelector('.orbit-system');
-
-  if (!earth || !space) return;
-
-  let x = (space.clientWidth - earth.offsetWidth) / 2;
-  let y = (space.clientHeight - earth.offsetHeight) / 2;
-
-  let vx = 0;
-  let vy = 0;
-  let dragging = false;
-  let offsetX = 0;
-  let offsetY = 0;
-  let lastMove = 0;
-  let previous = performance.now();
-
-  const clamp = (n, min, max) =>
-    Math.max(min, Math.min(max, n));
-
-  function limits() {
-    return {
-      x: Math.max(0, space.clientWidth - earth.offsetWidth),
-      y: Math.max(0, space.clientHeight - earth.offsetHeight)
-    };
-  }
-
-  function draw() {
-    earth.style.transform =
-      `translate3d(${x}px, ${y}px, 0)`;
-  }
-
-  earth.addEventListener('pointerdown', e => {
-    if (dragging || e.button !== 0) return;
-
-    dragging = true;
-    earth.setPointerCapture(e.pointerId);
-
-    const rect = earth.getBoundingClientRect();
-
-    offsetX = e.clientX - rect.left;
-    offsetY = e.clientY - rect.top;
-
-    vx = 0;
-    vy = 0;
-    lastMove = performance.now();
-  });
-
-  earth.addEventListener('pointermove', e => {
-    if (!dragging || !earth.hasPointerCapture(e.pointerId)) return;
-
-    const rect = space.getBoundingClientRect();
-    const max = limits();
-
-    const nx = clamp(e.clientX - rect.left - offsetX, 0, max.x);
-    const ny = clamp(e.clientY - rect.top - offsetY, 0, max.y);
-
-    const now = performance.now();
-    const dt = Math.max(8, now - lastMove);
-
-    vx = clamp((nx - x) / dt * 1000, -90, 90);
-    vy = clamp((ny - y) / dt * 1000, -90, 90);
-
-    x = nx;
-    y = ny;
-    lastMove = now;
-
-    draw();
-  });
-
-  function release(e) {
-    if (!dragging) return;
-
-    dragging = false;
-
-    if (performance.now() - lastMove > 100 ||
-        e.type === 'pointercancel') {
-      vx = 0;
-      vy = 0;
-    }
-  }
-
-  earth.addEventListener('pointerup', release);
-  earth.addEventListener('pointercancel', release);
-  earth.addEventListener('lostpointercapture', release);
-
-  function animate(now) {
-    const dt = Math.min((now - previous) / 1000, 0.05);
-    previous = now;
-
-    const max = limits();
-
-    if (!dragging) {
-      x += vx * dt;
-      y += vy * dt;
-
-      if (x < 0 || x > max.x) {
-        x = clamp(x, 0, max.x);
-        vx *= -0.95;
-      }
-
-      if (y < 0 || y > max.y) {
-        y = clamp(y, 0, max.y);
-        vy *= -0.95;
-      }
-    }
-
-    x = clamp(x, 0, max.x);
-    y = clamp(y, 0, max.y);
-
-    draw();
-    requestAnimationFrame(animate);
-  }
-
-  draw();
-  requestAnimationFrame(animate);
-})();
-</script>
- body {
-  background: var(--dark);
-  color: #f2f6ff;
-  font-family: 'Segoe UI', Arial, sans-serif;
-  overflow-x: hidden;
+.hint{
+color:#829ab2;
+font-size:10px;
+letter-spacing:2px;
+margin:10px 0 30px;
 }
-body::before {
-  content: "";
-  position: fixed;
-  inset: 0;
-  pointer-events: none;
-  background-image:
-    linear-gradient(#ffffff04 1px, transparent 1px),
-    linear-gradient(90deg, #ffffff04 1px, transparent 1px);
-  background-size: 60px 60px;
-  z-index: -1;
+.eyebrow{
+color:var(--cyan);
+font-size:10px;
+letter-spacing:4px;
+margin-bottom:20px;
 }
-header {
-  max-width: 1400px;
-  margin: auto;
-  padding: 25px 6%;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 20px;
-  border-bottom: 1px solid #ffffff12;
+h1{
+font-size:clamp(36px,9vw,100px);
+letter-spacing:.08em;
+line-height:1.1;
 }
-.logo {
-  font-size: 20px;
-  font-weight: 700;
-  letter-spacing: 5px;
+h1 span{text-shadow:0 0 40px #00e5ff44}
+.tagline{
+margin-top:22px;
+font-size:clamp(20px,4vw,32px);
+font-weight:300;
 }
-.logo span {
-  color: var(--cyan);
+.description{
+max-width:570px;
+color:var(--muted);
+line-height:1.8;
+margin:20px auto 32px;
+font-size:15px;
 }
-.status {
-  font-size: 10px;
-  letter-spacing: 2px;
-  color: var(--muted);
+.button{
+display:inline-block;
+padding:17px 28px;
+background:var(--cyan);
+color:#031018;
+text-decoration:none;
+border-radius:5px;
+font-weight:700;
+font-size:14px;
+box-shadow:0 0 30px #00e5ff33;
+transition:.3s;
 }
-.status::before {
-  content: "";
-  display: inline-block;
-  width: 6px;
-  height: 6px;
-  background: var(--cyan);
-  border-radius: 50%;
-  margin-right: 8px;
-  box-shadow: 0 0 12px var(--cyan);
+.button:hover{
+background:white;
+transform:translateY(-3px);
+box-shadow:0 0 40px #00e5ff55;
 }
-.hero {
-  position: relative;
-  min-height: 82vh;
-  padding: 65px 24px;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
-  text-align: center;
-  background: radial-gradient(ellipse at 50% 25%,
-    #0b244044, transparent 65%);
+.location{
+margin-top:35px;
+font-size:10px;
+letter-spacing:3px;
+color:var(--muted);
 }
-.orbit-system {
-  position: relative;
-  width: 200px;
-  height: 180px;
-  display: grid;
-  place-items: center;
-  margin-bottom: 30px;
+.services{
+max-width:1200px;
+margin:auto;
+padding:75px 6%;
 }
-.earth {
-  width: 115px;
-  height: 115px;
-  border-radius: 50%;
-  position: relative;
-  overflow: hidden;
-  background-color: #103b64;
-  background-image: url('https://threejs.org/examples/textures/planets/earth_atmos_2048.jpg');
-  background-size: 230px 115px;
-  box-shadow:
-    0 0 8px #72cfff,
-    0 0 35px #007bff66,
-    0 0 70px #007bff22;
-  animation: rotateEarth 30s linear infinite;
+h2{
+font-size:clamp(28px,5vw,44px);
+font-weight:500;
+margin-bottom:35px;
 }
-.earth::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border-radius: 50%;
-  background: radial-gradient(circle at 30% 28%,
-    transparent 15%, #0002 40%, #000e 95%);
-  box-shadow: inset 2px 2px 8px #75d9ff77;
+.cards{
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:20px;
 }
-@keyframes rotateEarth {
-  from { background-position: 0 0; }
-  to { background-position: -230px 0; }
+.card{
+padding:30px;
+min-height:250px;
+background:linear-gradient(145deg,#101c2a99,#080d1688);
+border:1px solid #ffffff20;
+border-radius:8px;
+transition:.4s;
 }
-.orbit {
-  position: absolute;
-  width: 185px;
-  height: 72px;
-  border: 1px solid #00e5ff55;
-  border-radius: 50%;
-  transform: rotate(-25deg);
+.card:hover{
+border-color:var(--cyan);
+transform:translateY(-6px);
+box-shadow:0 0 35px #00e5ff22;
 }
-.orbit.two {
-  transform: rotate(35deg);
-  border-color: #387bff44;
+.card svg{
+width:40px;
+height:40px;
+color:var(--cyan);
+margin:15px 0 25px;
 }
-.satellite {
-  position: absolute;
-  width: 5px;
-  height: 5px;
-  border-radius: 50%;
-  background: white;
-  top: 15px;
-  left: 25px;
-  box-shadow: 0 0 15px var(--cyan);
+.card h3{
+font-size:22px;
+font-weight:500;
+margin-bottom:15px;
 }
-.eyebrow {
-  color: var(--cyan);
-  font-size: 10px;
-  letter-spacing: 5px;
-  margin-bottom: 22px;
+.card p{
+color:var(--muted);
+font-size:14px;
+line-height:1.8;
 }
-h1 {
-  font-size: clamp(40px, 9vw, 100px);
-  font-weight: 700;
-  letter-spacing: .08em;
-  line-height: 1.1;
+.contact{
+padding:80px 25px;
+text-align:center;
+border-top:1px solid #ffffff15;
+background:radial-gradient(ellipse at center,#0a253b66,transparent 75%);
 }
-h1 span {
-  color: var(--cyan);
-  text-shadow: 0 0 40px #00e5ff33;
+.contact p{
+color:var(--muted);
+margin-bottom:30px;
+line-height:1.8;
 }
-.tagline {
-  margin-top: 22px;
-  font-size: clamp(20px, 4vw, 32px);
-  font-weight: 300;
-  letter-spacing: -.5px;
+footer{
+padding:30px 6%;
+text-align:center;
+border-top:1px solid #ffffff15;
+color:var(--muted);
+font-size:11px;
+letter-spacing:2px;
+line-height:2;
 }
-.description {
-  max-width: 570px;
-  color: var(--muted);
-  line-height: 1.8;
-  margin: 20px auto 32px;
-  font-size: 15px;
+@media(max-width:800px){
+.cards{grid-template-columns:1fr}
+.card{min-height:auto}
+.logo{font-size:16px;letter-spacing:2px}
+.status{font-size:8px}
+.space{height:210px}
 }
-.button {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 12px;
-  padding: 17px 28px;
-  background: var(--cyan);
-  color: #031018;
-  border: 1px solid var(--cyan);
-  text-decoration: none;
-  border-radius: 5px;
-  font-weight: 700;
-  font-size: 14px;
-  box-shadow: 0 0 30px #00e5ff22;
-  transition: .3s;
-}
-.button:hover {
-  background: white;
-  box-shadow: 0 0 40px #00e5ff55;
-  transform: translateY(-3px);
-}
-.button svg {
-  width: 21px;
-  height: 21px;
-}
-a:focus-visible {
-  outline: 3px solid white;
-  outline-offset: 5px;
-}
-.coordinates {
-  margin-top: 45px;
-  font-family: monospace;
-  font-size: 10px;
-  letter-spacing: 2px;
-  color: #8497ad;
-}
-.services {
-  max-width: 1200px;
-  margin: auto;
-  padding: 75px 6%;
-}
-.section-label {
-  color: var(--cyan);
-  font-size: 11px;
-  letter-spacing: 4px;
-  margin-bottom: 15px;
-}
-h2 {
-  font-size: clamp(28px, 5vw, 44px);
-  font-weight: 500;
-  line-height: 1.2;
-  margin-bottom: 35px;
-}
-.cards {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 20px;
-}
-.card {
-  position: relative;
-  padding: 30px;
-  min-height: 270px;
-  background: linear-gradient(145deg,
-    #101c2a99, #080d1688);
-  border: 1px solid #ffffff17;
-  border-radius: 8px;
-  transition: .4s;
-}
-.card:hover {
-  border-color: var(--cyan);
-  transform: translateY(-6px);
-  box-shadow: 0 0 35px #00e5ff11;
-}
-.card-number {
-  position: absolute;
-  top: 25px;
-  right: 25px;
-  color: #8195aa;
-  font-size: 11px;
-  font-family: monospace;
-}
-.service-icon {
-  width: 38px;
-  height: 38px;
-  color: var(--cyan);
-  margin-bottom: 30px;
-}
-.card h3 {
-  font-size: 22px;
-  font-weight: 500;
-  margin-bottom: 15px;
-}
-.card p {
-  font-size: 14px;
-  color: var(--muted);
-  line-height: 1.8;
-}
-.contact {
-  padding: 80px 25px;
-  text-align: center;
-  border-top: 1px solid #ffffff10;
-  background: radial-gradient(ellipse at center,
-    #0a253b66, transparent 75%);
-}
-.contact h2 {
-  margin-bottom: 20px;
-}
-.contact p {
-  color: var(--muted);
-  margin-bottom: 30px;
-  line-height: 1.7;
-}
-footer {
-  padding: 30px 6%;
-  border-top: 1px solid #ffffff12;
-  display: flex;
-  justify-content: space-between;
-  gap: 20px;
-  flex-wrap: wrap;
-  font-size: 11px;
-  letter-spacing: 1px;
-  color: #8497ad;
-}
-@media(max-width: 800px) {
-  .cards {
-    grid-template-columns: 1fr;
-  }
-  .card {
-    min-height: auto;
-  }
-  .status {
-    font-size: 8px;
-    letter-spacing: 1px;
-  }
-  .logo {
-    font-size: 16px;
-    letter-spacing: 3px;
-  }
-  .hero {
-    min-height: 78vh;
-  }
-}
-@media(prefers-reduced-motion: reduce) {
-  *, *::before, *::after {
-    animation: none !important;
-    transition: none !important;
-    scroll-behavior: auto !important;
-  }
+@media(prefers-reduced-motion:reduce){
+.earth{animation:none}
+*{transition:none!important}
 }
 </style>
 </head>
-
 <body>
 
 <header>
-  <div class="logo">FRANCO<span>LAB</span></div>
-  <div class="status">SOLUCIONES DIGITALES</div>
+<div class="logo">FRANCO<span class="accent">LAB</span></div>
+<div class="status">SOLUCIONES DIGITALES</div>
 </header>
 
 <main>
-
 <section class="hero">
 
-  <div class="orbit-system" aria-hidden="true">
-    <div class="orbit">
-      <div class="satellite"></div>
-    </div>
-    <div class="orbit two"></div>
-    <div class="earth"></div>
-  </div>
+<div class="space" id="space">
+<div class="earth" id="earth"></div>
+</div>
 
-  <div class="eyebrow">DIGITAL INNOVATION STUDIO</div>
+<div class="hint">ARRASTRÁ EL PLANETA Y SOLTALO</div>
 
-  <h1>FRANCO<span>LAB</span></h1>
+<div class="eyebrow">DIGITAL INNOVATION STUDIO</div>
 
-  <p class="tagline">
-    Tu negocio. Un mundo de posibilidades.
-  </p>
+<h1>FRANCO<span class="accent">LAB</span></h1>
 
-  <p class="description">
-    Diseñamos soluciones digitales para que tu negocio
-    sea visible, accesible y esté conectado con sus clientes.
-    Tecnología simple. Presencia profesional.
-  </p>
+<p class="tagline">
+Tu negocio. Un mundo de posibilidades.
+</p>
 
-  <a class="button"
-    href="https://wa.me/5493513744816?text=Hola%20Franco%20Lab%2C%20quiero%20digitalizar%20mi%20negocio."
-    target="_blank" rel="noopener noreferrer">
+<p class="description">
+Diseñamos soluciones digitales para que tu negocio sea visible, accesible y esté conectado con sus clientes.
+Tecnología simple. Presencia profesional.
+</p>
 
-    <svg viewBox="0 0 24 24" fill="none"
-      stroke="currentColor" stroke-width="1.8">
-      <path d="M21 11.5a9 9 0 0 1-9 9
-      9 9 0 0 1-4-.9L3 21l1.4-5
-      A9 9 0 1 1 21 11.5Z"/>
-      <path d="M8 7c-2 3 3 8 6 9l2-2-3-2-1 1
-      -3-3 1-1-2-2Z"/>
-    </svg>
+<a class="button"
+href="https://wa.me/5493513744816?text=Hola%20Franco%20Lab%2C%20quiero%20digitalizar%20mi%20negocio."
+target="_blank" rel="noopener noreferrer">
+Digitalizá tu negocio →
+</a>
 
-    Digitalizá tu negocio
-  </a>
-
-  <div class="coordinates">
-    CÓRDOBA · ARGENTINA
-  </div>
+<div class="location">CÓRDOBA · ARGENTINA</div>
 
 </section>
 
-<section class="services" id="servicios">
+<section class="services">
+<div class="eyebrow">01 / SOLUCIONES</div>
 
-  <div class="section-label">01 / SOLUCIONES</div>
+<h2>Conectamos negocios.<br>Acercamos clientes.</h2>
 
-  <h2>Conectamos negocios.<br>Acercamos clientes.</h2>
+<div class="cards">
 
-  <div class="cards">
+<article class="card">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+<path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z"/>
+<circle cx="12" cy="10" r="3"/>
+</svg>
+<h3>Google Maps</h3>
+<p>Creamos y optimizamos el perfil de tu negocio para que tus potenciales clientes puedan encontrarte fácilmente.</p>
+</article>
 
-    <article class="card">
-      <span class="card-number">01</span>
+<article class="card">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+<rect x="2" y="3" width="20" height="15" rx="2"/>
+<path d="M2 7h20M8 22h8M12 18v4"/>
+<path d="m9 10-3 3 3 3m6-6 3 3-3 3"/>
+</svg>
+<h3>Diseño Web</h3>
+<p>Creamos páginas modernas, profesionales y adaptadas a celulares para mostrar lo mejor de tu empresa.</p>
+</article>
 
-      <svg class="service-icon" viewBox="0 0 24 24"
-        fill="none" stroke="currentColor" stroke-width="1.4">
-        <path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z"/>
-        <circle cx="12" cy="10" r="3"/>
-      </svg>
+<article class="card">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+<path d="M21 11a9 9 0 0 1-9 9 9 9 0 0 1-4-.9L3 21l1.4-5A9 9 0 1 1 21 11Z"/>
+<path d="M7 10h10M7 14h7"/>
+</svg>
+<h3>Conexión Directa</h3>
+<p>Integramos WhatsApp a tu página para facilitar el contacto entre tu empresa y tus próximos clientes.</p>
+</article>
 
-      <h3>Google Maps</h3>
-      <p>
-        Ayudamos a crear y optimizar el perfil de tu
-        negocio en Google para que tus potenciales
-        clientes puedan encontrarte fácilmente.
-      </p>
-    </article>
-
-    <article class="card">
-      <span class="card-number">02</span>
-
-      <svg class="service-icon" viewBox="0 0 24 24"
-        fill="none" stroke="currentColor" stroke-width="1.4">
-        <rect x="2" y="3" width="20" height="15" rx="2"/>
-        <path d="M2 7h20M8 22h8M12 18v4"/>
-        <path d="m9 10-3 3 3 3m6-6 3 3-3 3"/>
-      </svg>
-
-      <h3>Diseño Web</h3>
-      <p>
-        Creamos páginas modernas y adaptadas a
-        celulares, pensadas para transmitir confianza
-        y mostrar lo mejor de tu empresa.
-      </p>
-    </article>
-
-    <article class="card">
-      <span class="card-number">03</span>
-
-      <svg class="service-icon" viewBox="0 0 24 24"
-        fill="none" stroke="currentColor" stroke-width="1.4">
-        <path d="M21 11a9 9 0 0 1-9 9
-        9 9 0 0 1-4-.9L3 21l1.4-5
-        A9 9 0 1 1 21 11Z"/>
-        <path d="M7 10h10M7 14h7"/>
-      </svg>
-
-      <h3>Conexión Directa</h3>
-      <p>
-        Integramos WhatsApp a tu presencia digital
-        para facilitar el contacto entre tu empresa
-        y tus próximos clientes.
-      </p>
-    </article>
-
-  </div>
+</div>
 </section>
 
 <section class="contact">
+<div class="eyebrow">02 / CONECTEMOS</div>
 
-  <div class="section-label">02 / CONECTEMOS</div>
+<h2>El futuro de tu negocio<br>empieza hoy.</h2>
 
-  <h2>El futuro de tu negocio<br>empieza hoy.</h2>
+<p>Mejorá tu presencia digital.<br>Solicitá una consulta inicial.</p>
 
-  <p>
-    Conocé cómo podemos mejorar tu presencia digital.
-    <br>Solicitá una consulta inicial.
-  </p>
-
-  <a class="button"
-    href="https://wa.me/5493513744816?text=Hola%20Franco%20Lab%2C%20quisiera%20una%20consulta."
-    target="_blank" rel="noopener noreferrer">
-    Hablemos por WhatsApp →
-  </a>
-
+<a class="button"
+href="https://wa.me/5493513744816?text=Hola%20Franco%20Lab%2C%20quisiera%20una%20consulta."
+target="_blank" rel="noopener noreferrer">
+Hablemos por WhatsApp →
+</a>
 </section>
-
 </main>
 
 <footer>
-  <span>© 2026 FRANCO LAB</span>
-  <span>DISEÑO · TECNOLOGÍA · INNOVACIÓN</span>
-  <span>CÓRDOBA, ARGENTINA</span>
+© 2026 FRANCO LAB<br>
+DISEÑO · TECNOLOGÍA · INNOVACIÓN<br>
+CÓRDOBA, ARGENTINA
 </footer>
+
+<script>
+const earth=document.getElementById('earth');
+const space=document.getElementById('space');
+const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+
+let x=(space.clientWidth-earth.offsetWidth)/2;
+let y=(space.clientHeight-earth.offsetHeight)/2;
+let vx=0,vy=0;
+let active=null;
+let ox=0,oy=0;
+let last=performance.now();
+let previous=performance.now();
+
+const clamp=(n,min,max)=>Math.max(min,Math.min(max,n));
+const maxX=()=>Math.max(0,space.clientWidth-earth.offsetWidth);
+const maxY=()=>Math.max(0,space.clientHeight-earth.offsetHeight);
+
+function draw(){
+earth.style.transform=`translate3d(${x}px,${y}px,0)`;
+}
+
+earth.addEventListener('pointerdown',e=>{
+if(active!==null||e.button!==0)return;
+active=e.pointerId;
+earth.setPointerCapture(active);
+const r=earth.getBoundingClientRect();
+ox=e.clientX-r.left;
+oy=e.clientY-r.top;
+vx=0;
+vy=0;
+last=performance.now();
+});
+
+earth.addEventListener('pointermove',e=>{
+if(e.pointerId!==active)return;
+const r=space.getBoundingClientRect();
+const nx=clamp(e.clientX-r.left-ox,0,maxX());
+const ny=clamp(e.clientY-r.top-oy,0,maxY());
+const now=performance.now();
+const dt=Math.max(8,now-last);
+vx=clamp((nx-x)/dt*1000,-90,90);
+vy=clamp((ny-y)/dt*1000,-90,90);
+x=nx;
+y=ny;
+last=now;
+draw();
+});
+
+function release(e){
+if(e.pointerId!==active)return;
+active=null;
+if(performance.now()-last>120||e.type!=='pointerup'||reduced.matches){
+vx=0;
+vy=0;
+}
+}
+
+earth.addEventListener('pointerup',release);
+earth.addEventListener('pointercancel',release);
+earth.addEventListener('lostpointercapture',release);
+
+function animate(now){
+const dt=Math.min((now-previous)/1000,.05);
+previous=now;
+
+if(reduced.matches){vx=0;vy=0}
+
+if(active===null){
+x+=vx*dt;
+y+=vy*dt;
+
+if(x<0||x>maxX()){
+x=clamp(x,0,maxX());
+vx*=-.97;
+}
+
+if(y<0||y>maxY()){
+y=clamp(y,0,maxY());
+vy*=-.97;
+}
+}
+
+x=clamp(x,0,maxX());
+y=clamp(y,0,maxY());
+
+draw();
+requestAnimationFrame(animate);
+}
+
+draw();
+requestAnimationFrame(animate);
+</script>
 
 </body>
 </html>
