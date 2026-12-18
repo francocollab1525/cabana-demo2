@@ -22,7 +22,149 @@
 html {
   scroll-behavior: smooth;
 }
-body {
+
+<style>
+.orbit-system {
+  width: min(600px, 100%);
+  height: 220px;
+}
+.earth {
+  position: absolute;
+  left: 0;
+  top: 0;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+  z-index: 5;
+}
+.earth:active {
+  cursor: grabbing;
+}
+.orbit {
+  pointer-events: none;
+}
+</style>
+
+<script>
+(() => {
+  const earth = document.querySelector('.earth');
+  const space = document.querySelector('.orbit-system');
+
+  if (!earth || !space) return;
+
+  let x = (space.clientWidth - earth.offsetWidth) / 2;
+  let y = (space.clientHeight - earth.offsetHeight) / 2;
+
+  let vx = 0;
+  let vy = 0;
+  let dragging = false;
+  let offsetX = 0;
+  let offsetY = 0;
+  let lastMove = 0;
+  let previous = performance.now();
+
+  const clamp = (n, min, max) =>
+    Math.max(min, Math.min(max, n));
+
+  function limits() {
+    return {
+      x: Math.max(0, space.clientWidth - earth.offsetWidth),
+      y: Math.max(0, space.clientHeight - earth.offsetHeight)
+    };
+  }
+
+  function draw() {
+    earth.style.transform =
+      `translate3d(${x}px, ${y}px, 0)`;
+  }
+
+  earth.addEventListener('pointerdown', e => {
+    if (dragging || e.button !== 0) return;
+
+    dragging = true;
+    earth.setPointerCapture(e.pointerId);
+
+    const rect = earth.getBoundingClientRect();
+
+    offsetX = e.clientX - rect.left;
+    offsetY = e.clientY - rect.top;
+
+    vx = 0;
+    vy = 0;
+    lastMove = performance.now();
+  });
+
+  earth.addEventListener('pointermove', e => {
+    if (!dragging || !earth.hasPointerCapture(e.pointerId)) return;
+
+    const rect = space.getBoundingClientRect();
+    const max = limits();
+
+    const nx = clamp(e.clientX - rect.left - offsetX, 0, max.x);
+    const ny = clamp(e.clientY - rect.top - offsetY, 0, max.y);
+
+    const now = performance.now();
+    const dt = Math.max(8, now - lastMove);
+
+    vx = clamp((nx - x) / dt * 1000, -90, 90);
+    vy = clamp((ny - y) / dt * 1000, -90, 90);
+
+    x = nx;
+    y = ny;
+    lastMove = now;
+
+    draw();
+  });
+
+  function release(e) {
+    if (!dragging) return;
+
+    dragging = false;
+
+    if (performance.now() - lastMove > 100 ||
+        e.type === 'pointercancel') {
+      vx = 0;
+      vy = 0;
+    }
+  }
+
+  earth.addEventListener('pointerup', release);
+  earth.addEventListener('pointercancel', release);
+  earth.addEventListener('lostpointercapture', release);
+
+  function animate(now) {
+    const dt = Math.min((now - previous) / 1000, 0.05);
+    previous = now;
+
+    const max = limits();
+
+    if (!dragging) {
+      x += vx * dt;
+      y += vy * dt;
+
+      if (x < 0 || x > max.x) {
+        x = clamp(x, 0, max.x);
+        vx *= -0.95;
+      }
+
+      if (y < 0 || y > max.y) {
+        y = clamp(y, 0, max.y);
+        vy *= -0.95;
+      }
+    }
+
+    x = clamp(x, 0, max.x);
+    y = clamp(y, 0, max.y);
+
+    draw();
+    requestAnimationFrame(animate);
+  }
+
+  draw();
+  requestAnimationFrame(animate);
+})();
+</script>
+ body {
   background: var(--dark);
   color: #f2f6ff;
   font-family: 'Segoe UI', Arial, sans-serif;
