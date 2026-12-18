@@ -396,6 +396,57 @@ requestAnimationFrame(animate);
 draw();
 requestAnimationFrame(animate);
 </script>
+<style>
+body > #space {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  background: none;
+  border-radius: 0;
+  pointer-events: none;
+  z-index: 1;
+}
+
+#space .earth {
+  pointer-events: auto;
+  opacity: 0.85;
+}
+
+.hero {
+  padding-top: 110px;
+}
+
+header, h1, .tagline, .description,
+.eyebrow, .hint, .location,
+.services, .contact, footer {
+  position: relative;
+}
+
+h1, .tagline, .description,
+.eyebrow, .hint, .location {
+  z-index: 2;
+  pointer-events: none;
+}
+
+.button {
+  position: relative;
+  z-index: 3;
+}
+</style>
+
+<script>
+document.body.appendChild(
+  document.getElementById('space')
+);
+
+x = (space.clientWidth - earth.offsetWidth) / 2;
+y = 90;
+vx = 35;
+vy = 45;
+draw();
+</script>
 
 </body>
 </html>
