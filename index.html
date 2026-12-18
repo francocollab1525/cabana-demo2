@@ -4,9 +4,16 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Franco Lab | Soluciones Digitales</title>
-<meta name="description" content="Diseño web y presencia digital para negocios de Córdoba.">
+<title>FRANCO LAB — Digital Solutions</title>
+<meta name="description" content="Soluciones digitales para negocios. Google Maps, diseño web y WhatsApp. Córdoba, Argentina.">
+
 <style>
+:root {
+  --cyan: #00e5ff;
+  --blue: #387bff;
+  --muted: #99a9be;
+  --dark: #04070e;
+}
 * {
   margin: 0;
   padding: 0;
@@ -16,159 +23,298 @@ html {
   scroll-behavior: smooth;
 }
 body {
-  font-family: Arial, sans-serif;
-  background: #050b18;
-  color: white;
-  line-height: 1.6;
+  background: var(--dark);
+  color: #f2f6ff;
+  font-family: 'Segoe UI', Arial, sans-serif;
+  overflow-x: hidden;
+}
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(#ffffff04 1px, transparent 1px),
+    linear-gradient(90deg, #ffffff04 1px, transparent 1px);
+  background-size: 60px 60px;
+  z-index: -1;
 }
 header {
-  padding: 22px 6%;
+  max-width: 1400px;
+  margin: auto;
+  padding: 25px 6%;
   display: flex;
-  justify-content: space-between;
   align-items: center;
-  gap: 15px;
-  border-bottom: 1px solid #ffffff18;
+  justify-content: space-between;
+  gap: 20px;
+  border-bottom: 1px solid #ffffff12;
 }
 .logo {
-  font-size: 23px;
-  font-weight: bold;
-  letter-spacing: 3px;
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: 5px;
 }
 .logo span {
-  color: #38d9ff;
+  color: var(--cyan);
 }
-header a {
-  color: #38d9ff;
-  text-decoration: none;
+.status {
+  font-size: 10px;
+  letter-spacing: 2px;
+  color: var(--muted);
+}
+.status::before {
+  content: "";
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  background: var(--cyan);
+  border-radius: 50%;
+  margin-right: 8px;
+  box-shadow: 0 0 12px var(--cyan);
 }
 .hero {
-  min-height: 85vh;
-  padding: 55px 20px;
-  text-align: center;
+  position: relative;
+  min-height: 82vh;
+  padding: 65px 24px;
   display: flex;
   flex-direction: column;
-  align-items: center;
   justify-content: center;
-  background: radial-gradient(ellipse at center,
-    #12315a 0%, #050b18 70%);
+  align-items: center;
+  text-align: center;
+  background: radial-gradient(ellipse at 50% 25%,
+    #0b244044, transparent 65%);
 }
-.planet {
-  width: 230px;
-  height: 230px;
-  margin: 20px auto 45px;
+.orbit-system {
+  position: relative;
+  width: 200px;
+  height: 180px;
+  display: grid;
+  place-items: center;
+  margin-bottom: 30px;
+}
+.earth {
+  width: 115px;
+  height: 115px;
   border-radius: 50%;
   position: relative;
   overflow: hidden;
-  background: #075985;
-  box-shadow: 0 0 55px #00bfff66,
-    inset -25px -15px 45px #000b;
+  background-color: #103b64;
+  background-image: url('https://threejs.org/examples/textures/planets/earth_atmos_2048.jpg');
+  background-size: 230px 115px;
+  box-shadow:
+    0 0 8px #72cfff,
+    0 0 35px #007bff66,
+    0 0 70px #007bff22;
+  animation: rotateEarth 30s linear infinite;
 }
-.planet svg {
-  width: 460px;
-  height: 230px;
-  position: absolute;
-  left: 0;
-  animation: rotation 16s linear infinite;
-}
-.planet:after {
+.earth::after {
   content: "";
   position: absolute;
   inset: 0;
   border-radius: 50%;
-  background: radial-gradient(circle at 30% 25%,
-    #ffffff33, transparent 45%, #000c 100%);
+  background: radial-gradient(circle at 30% 28%,
+    transparent 15%, #0002 40%, #000e 95%);
+  box-shadow: inset 2px 2px 8px #75d9ff77;
 }
-@keyframes rotation {
-  from { transform: translateX(0); }
-  to { transform: translateX(-230px); }
+@keyframes rotateEarth {
+  from { background-position: 0 0; }
+  to { background-position: -230px 0; }
+}
+.orbit {
+  position: absolute;
+  width: 185px;
+  height: 72px;
+  border: 1px solid #00e5ff55;
+  border-radius: 50%;
+  transform: rotate(-25deg);
+}
+.orbit.two {
+  transform: rotate(35deg);
+  border-color: #387bff44;
+}
+.satellite {
+  position: absolute;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: white;
+  top: 15px;
+  left: 25px;
+  box-shadow: 0 0 15px var(--cyan);
+}
+.eyebrow {
+  color: var(--cyan);
+  font-size: 10px;
+  letter-spacing: 5px;
+  margin-bottom: 22px;
 }
 h1 {
-  font-size: clamp(40px, 9vw, 85px);
-  letter-spacing: 5px;
-  line-height: 1.2;
+  font-size: clamp(40px, 9vw, 100px);
+  font-weight: 700;
+  letter-spacing: .08em;
+  line-height: 1.1;
 }
 h1 span {
-  color: #38d9ff;
+  color: var(--cyan);
+  text-shadow: 0 0 40px #00e5ff33;
 }
-.subtitle {
-  font-size: clamp(20px, 4vw, 28px);
-  margin: 20px 0;
+.tagline {
+  margin-top: 22px;
+  font-size: clamp(20px, 4vw, 32px);
+  font-weight: 300;
+  letter-spacing: -.5px;
 }
 .description {
-  max-width: 650px;
-  color: #aebed5;
-  margin-bottom: 30px;
+  max-width: 570px;
+  color: var(--muted);
+  line-height: 1.8;
+  margin: 20px auto 32px;
+  font-size: 15px;
 }
 .button {
-  display: inline-block;
-  padding: 17px 30px;
-  border-radius: 50px;
-  background: #25d366;
-  color: #062a16;
-  font-weight: bold;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 17px 28px;
+  background: var(--cyan);
+  color: #031018;
+  border: 1px solid var(--cyan);
   text-decoration: none;
-  box-shadow: 0 0 25px #25d36644;
-  transition: transform .3s;
+  border-radius: 5px;
+  font-weight: 700;
+  font-size: 14px;
+  box-shadow: 0 0 30px #00e5ff22;
+  transition: .3s;
 }
 .button:hover {
-  transform: scale(1.05);
+  background: white;
+  box-shadow: 0 0 40px #00e5ff55;
+  transform: translateY(-3px);
+}
+.button svg {
+  width: 21px;
+  height: 21px;
+}
+a:focus-visible {
+  outline: 3px solid white;
+  outline-offset: 5px;
+}
+.coordinates {
+  margin-top: 45px;
+  font-family: monospace;
+  font-size: 10px;
+  letter-spacing: 2px;
+  color: #8497ad;
 }
 .services {
-  max-width: 1150px;
+  max-width: 1200px;
   margin: auto;
-  padding: 70px 20px;
-  text-align: center;
+  padding: 75px 6%;
+}
+.section-label {
+  color: var(--cyan);
+  font-size: 11px;
+  letter-spacing: 4px;
+  margin-bottom: 15px;
 }
 h2 {
-  font-size: 32px;
-  margin-bottom: 30px;
+  font-size: clamp(28px, 5vw, 44px);
+  font-weight: 500;
+  line-height: 1.2;
+  margin-bottom: 35px;
 }
 .cards {
   display: grid;
-  grid-template-columns: repeat(auto-fit,
-    minmax(240px, 1fr));
-  gap: 22px;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
 }
 .card {
-  padding: 35px 25px;
-  background: #101d32;
-  border: 1px solid #25425d;
-  border-radius: 20px;
-  transition: transform .3s, border-color .3s;
+  position: relative;
+  padding: 30px;
+  min-height: 270px;
+  background: linear-gradient(145deg,
+    #101c2a99, #080d1688);
+  border: 1px solid #ffffff17;
+  border-radius: 8px;
+  transition: .4s;
 }
 .card:hover {
-  transform: translateY(-8px);
-  border-color: #38d9ff;
+  border-color: var(--cyan);
+  transform: translateY(-6px);
+  box-shadow: 0 0 35px #00e5ff11;
 }
-.icon {
-  font-size: 42px;
-  margin-bottom: 15px;
+.card-number {
+  position: absolute;
+  top: 25px;
+  right: 25px;
+  color: #8195aa;
+  font-size: 11px;
+  font-family: monospace;
+}
+.service-icon {
+  width: 38px;
+  height: 38px;
+  color: var(--cyan);
+  margin-bottom: 30px;
 }
 .card h3 {
-  color: #38d9ff;
-  margin-bottom: 12px;
+  font-size: 22px;
+  font-weight: 500;
+  margin-bottom: 15px;
 }
 .card p {
-  color: #b6c4d8;
+  font-size: 14px;
+  color: var(--muted);
+  line-height: 1.8;
 }
 .contact {
+  padding: 80px 25px;
   text-align: center;
-  padding: 70px 20px;
-  background: #0c1729;
+  border-top: 1px solid #ffffff10;
+  background: radial-gradient(ellipse at center,
+    #0a253b66, transparent 75%);
+}
+.contact h2 {
+  margin-bottom: 20px;
 }
 .contact p {
-  margin: 0 auto 25px;
-  max-width: 600px;
-  color: #b6c4d8;
+  color: var(--muted);
+  margin-bottom: 30px;
+  line-height: 1.7;
 }
 footer {
-  text-align: center;
-  padding: 30px 15px;
-  color: #8d9eb5;
-  font-size: 14px;
+  padding: 30px 6%;
+  border-top: 1px solid #ffffff12;
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+  font-size: 11px;
+  letter-spacing: 1px;
+  color: #8497ad;
 }
-@media (prefers-reduced-motion: reduce) {
-  * {
+@media(max-width: 800px) {
+  .cards {
+    grid-template-columns: 1fr;
+  }
+  .card {
+    min-height: auto;
+  }
+  .status {
+    font-size: 8px;
+    letter-spacing: 1px;
+  }
+  .logo {
+    font-size: 16px;
+    letter-spacing: 3px;
+  }
+  .hero {
+    min-height: 78vh;
+  }
+}
+@media(prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
     animation: none !important;
     transition: none !important;
     scroll-behavior: auto !important;
@@ -176,117 +322,152 @@ footer {
 }
 </style>
 </head>
+
 <body>
 
 <header>
   <div class="logo">FRANCO<span>LAB</span></div>
-  <a href="#servicios">Servicios</a>
+  <div class="status">SOLUCIONES DIGITALES</div>
 </header>
 
 <main>
+
 <section class="hero">
 
-<div class="planet" aria-hidden="true">
-<svg viewBox="0 0 460 230">
-<defs>
-<pattern id="earth" width="230" height="230"
-patternUnits="userSpaceOnUse">
-<g fill="#42c9a1">
-<path d="M10 45 L30 25 65 30 85 50
-70 70 48 75 40 100 22 80 Z"/>
-<path d="M48 108 L76 115 91 140
-70 180 58 195 50 150 Z"/>
-<path d="M115 45 L145 25 190 35
-220 55 210 85 175 95 150 70 120 75 Z"/>
-<path d="M115 85 L145 90 155 125
-135 165 120 150 105 115 Z"/>
-<path d="M178 155 L205 145 220 165
-205 185 180 180 Z"/>
-</g>
-<g fill="#fff" opacity=".8">
-<circle cx="42" cy="55" r="2"/>
-<circle cx="65" cy="145" r="2"/>
-<circle cx="130" cy="60" r="2"/>
-<circle cx="180" cy="65" r="2"/>
-<circle cx="200" cy="165" r="2"/>
-</g>
-</pattern>
-</defs>
-<rect width="460" height="230" fill="url(#earth)"/>
-</svg>
-</div>
+  <div class="orbit-system" aria-hidden="true">
+    <div class="orbit">
+      <div class="satellite"></div>
+    </div>
+    <div class="orbit two"></div>
+    <div class="earth"></div>
+  </div>
 
-<h1>FRANCO<span>LAB</span></h1>
+  <div class="eyebrow">DIGITAL INNOVATION STUDIO</div>
 
-<p class="subtitle">
-Conectamos tu negocio con el mundo.
-</p>
+  <h1>FRANCO<span>LAB</span></h1>
 
-<p class="description">
-Transformamos tu presencia digital para que
-más personas puedan encontrar tu negocio,
-conocer tus servicios y contactarte fácilmente.
-</p>
+  <p class="tagline">
+    Tu negocio. Un mundo de posibilidades.
+  </p>
 
-<a class="button"
-href="https://wa.me/5493513744816?text=Hola%20Franco%20Lab%2C%20quiero%20digitalizar%20mi%20negocio."
-target="_blank" rel="noopener noreferrer">
-Digitalizá tu negocio
-</a>
+  <p class="description">
+    Diseñamos soluciones digitales para que tu negocio
+    sea visible, accesible y esté conectado con sus clientes.
+    Tecnología simple. Presencia profesional.
+  </p>
+
+  <a class="button"
+    href="https://wa.me/5493513744816?text=Hola%20Franco%20Lab%2C%20quiero%20digitalizar%20mi%20negocio."
+    target="_blank" rel="noopener noreferrer">
+
+    <svg viewBox="0 0 24 24" fill="none"
+      stroke="currentColor" stroke-width="1.8">
+      <path d="M21 11.5a9 9 0 0 1-9 9
+      9 9 0 0 1-4-.9L3 21l1.4-5
+      A9 9 0 1 1 21 11.5Z"/>
+      <path d="M8 7c-2 3 3 8 6 9l2-2-3-2-1 1
+      -3-3 1-1-2-2Z"/>
+    </svg>
+
+    Digitalizá tu negocio
+  </a>
+
+  <div class="coordinates">
+    CÓRDOBA · ARGENTINA
+  </div>
 
 </section>
 
 <section class="services" id="servicios">
 
-<h2>Nuestras soluciones</h2>
+  <div class="section-label">01 / SOLUCIONES</div>
 
-<div class="cards">
+  <h2>Conectamos negocios.<br>Acercamos clientes.</h2>
 
-<article class="card">
-<div class="icon">📍</div>
-<h3>Google Maps</h3>
-<p>Te ayudamos a crear y optimizar el perfil
-de tu negocio para que tus clientes puedan
-encontrarte.</p>
-</article>
+  <div class="cards">
 
-<article class="card">
-<div class="icon">💻</div>
-<h3>Diseño Web</h3>
-<p>Páginas modernas, profesionales y adaptadas
-a celulares para mostrar tus productos
-y servicios.</p>
-</article>
+    <article class="card">
+      <span class="card-number">01</span>
 
-<article class="card">
-<div class="icon">💬</div>
-<h3>WhatsApp</h3>
-<p>Conectamos tu página con tu WhatsApp
-para facilitar las consultas directas
-de tus potenciales clientes.</p>
-</article>
+      <svg class="service-icon" viewBox="0 0 24 24"
+        fill="none" stroke="currentColor" stroke-width="1.4">
+        <path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z"/>
+        <circle cx="12" cy="10" r="3"/>
+      </svg>
 
-</div>
+      <h3>Google Maps</h3>
+      <p>
+        Ayudamos a crear y optimizar el perfil de tu
+        negocio en Google para que tus potenciales
+        clientes puedan encontrarte fácilmente.
+      </p>
+    </article>
+
+    <article class="card">
+      <span class="card-number">02</span>
+
+      <svg class="service-icon" viewBox="0 0 24 24"
+        fill="none" stroke="currentColor" stroke-width="1.4">
+        <rect x="2" y="3" width="20" height="15" rx="2"/>
+        <path d="M2 7h20M8 22h8M12 18v4"/>
+        <path d="m9 10-3 3 3 3m6-6 3 3-3 3"/>
+      </svg>
+
+      <h3>Diseño Web</h3>
+      <p>
+        Creamos páginas modernas y adaptadas a
+        celulares, pensadas para transmitir confianza
+        y mostrar lo mejor de tu empresa.
+      </p>
+    </article>
+
+    <article class="card">
+      <span class="card-number">03</span>
+
+      <svg class="service-icon" viewBox="0 0 24 24"
+        fill="none" stroke="currentColor" stroke-width="1.4">
+        <path d="M21 11a9 9 0 0 1-9 9
+        9 9 0 0 1-4-.9L3 21l1.4-5
+        A9 9 0 1 1 21 11Z"/>
+        <path d="M7 10h10M7 14h7"/>
+      </svg>
+
+      <h3>Conexión Directa</h3>
+      <p>
+        Integramos WhatsApp a tu presencia digital
+        para facilitar el contacto entre tu empresa
+        y tus próximos clientes.
+      </p>
+    </article>
+
+  </div>
 </section>
 
 <section class="contact">
-<h2>Tu próximo paso es digital.</h2>
-<p>Hablemos de tu negocio y descubramos
-cómo mejorar su presencia en internet.</p>
 
-<a class="button"
-href="https://wa.me/5493513744816?text=Hola%20Franco%20Lab%2C%20me%20interesan%20sus%20servicios."
-target="_blank" rel="noopener noreferrer">
-Contactanos por WhatsApp
-</a>
+  <div class="section-label">02 / CONECTEMOS</div>
+
+  <h2>El futuro de tu negocio<br>empieza hoy.</h2>
+
+  <p>
+    Conocé cómo podemos mejorar tu presencia digital.
+    <br>Solicitá una consulta inicial.
+  </p>
+
+  <a class="button"
+    href="https://wa.me/5493513744816?text=Hola%20Franco%20Lab%2C%20quisiera%20una%20consulta."
+    target="_blank" rel="noopener noreferrer">
+    Hablemos por WhatsApp →
+  </a>
+
 </section>
 
 </main>
 
 <footer>
-FRANCO LAB | Soluciones Digitales
-<br>
-Córdoba, Argentina · 2026
+  <span>© 2026 FRANCO LAB</span>
+  <span>DISEÑO · TECNOLOGÍA · INNOVACIÓN</span>
+  <span>CÓRDOBA, ARGENTINA</span>
 </footer>
 
 </body>
